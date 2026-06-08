@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1D9E75">
+<title>Щоденник здоров'я · Ruslana Gutak</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0f0ec;color:#1a1a1a;font-size:15px;-webkit-text-size-adjust:100%}
+.top{background:#1D9E75;padding:14px 16px 12px;position:sticky;top:0;z-index:99}
+.top-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.hi{font-size:16px;font-weight:700;color:#fff}
+.hi-s{font-size:11px;color:#9FE1CB;margin-top:2px}
+.coach-n{font-size:13px;color:#fff;font-weight:600;text-align:right}
+.coach-r{font-size:10px;color:#9FE1CB;text-align:right;margin-top:1px}
+.date-box{background:rgba(0,0,0,0.15);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.darr{background:rgba(255,255,255,0.2);border:none;border-radius:8px;width:36px;height:36px;color:#fff;font-size:24px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:sans-serif;line-height:1}
+.darr:active{background:rgba(255,255,255,0.35)}
+.dc{flex:1;text-align:center}
+.dc-d{font-size:16px;font-weight:700;color:#fff}
+.dc-w{font-size:11px;color:#9FE1CB;margin-top:2px}
+.sls{display:flex;gap:6px;margin-bottom:10px}
+.sg{flex:1;text-align:center}
+.sg-lbl{font-size:9px;color:#9FE1CB;text-transform:uppercase;display:block;margin-bottom:2px}
+.sg-v{font-size:17px;font-weight:700;color:#fff;margin-bottom:3px;min-height:22px}
+.sg input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:4px;background:rgba(255,255,255,0.3);border-radius:4px;outline:none;cursor:pointer}
+.sg input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,0.2)}
+.qt{font-size:12px;color:#E1F5EE;font-style:italic;line-height:1.5}
+.nav{background:#fff;border-bottom:2px solid #e5e7eb;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;position:sticky;top:0;z-index:98}
+.nav::-webkit-scrollbar{display:none}
+.nav button{display:inline-block;padding:13px 14px;border:none;background:transparent;font-size:13px;color:#9ca3af;cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-2px;font-family:-apple-system,sans-serif;white-space:nowrap;font-weight:400;-webkit-tap-highlight-color:transparent}
+.nav button.on{color:#1D9E75;border-bottom-color:#1D9E75;font-weight:700}
+.nav button:active{background:#f9fafb}
+.pg{display:none;padding:12px 12px 90px}
+.pg.on{display:block}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.ico{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ig{background:#E1F5EE}.ib{background:#dbeafe}.ia{background:#fef3c7}.ip{background:#fce7f3}.iv{background:#ede9fe}
+.ct{font-size:14px;font-weight:700}
+.ht{font-size:11px;color:#aaa;margin-left:auto}
+.bn{border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13px;line-height:1.5}
+.bg{background:#E1F5EE;color:#064e3b}.bb{background:#dbeafe;color:#1e3a5f}.ba{background:#fef3c7;color:#7c2d12}.bp{background:#fce7f3;color:#7c1439}.bv{background:#ede9fe;color:#3b0764}
+.fg{margin-bottom:10px}
+.fg label{font-size:11px;color:#6b7280;display:block;margin-bottom:4px;font-weight:600}
+.fg input,.fg select,.fg textarea{width:100%;padding:12px;border:1.5px solid #e5e7eb;border-radius:10px;background:#fff;color:#1a1a1a;font-size:15px;font-family:-apple-system,sans-serif;-webkit-appearance:none;appearance:none;outline:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#1D9E75}
+.fg textarea{min-height:64px;line-height:1.5;resize:vertical}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sep{border:none;border-top:1px solid #f3f4f6;margin:10px 0}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.ck{display:flex;gap:8px;padding:7px 6px;border-radius:8px;align-items:flex-start}
+.ck input[type=checkbox]{width:18px;height:18px;accent-color:#1D9E75;flex-shrink:0;margin-top:2px;cursor:pointer}
+.ck label{font-size:13px;line-height:1.4;cursor:pointer}
+.mtabs{overflow-x:auto;white-space:nowrap;margin-bottom:10px;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.mtabs::-webkit-scrollbar{display:none}
+.mt{display:inline-block;padding:8px 16px;border:1.5px solid #e5e7eb;border-radius:50px;background:#fff;color:#9ca3af;font-size:13px;cursor:pointer;font-family:-apple-system,sans-serif;margin-right:6px;-webkit-tap-highlight-color:transparent}
+.mt.on{background:#1D9E75;border-color:#1D9E75;color:#fff;font-weight:700}
+.mt:active{opacity:0.8}
+.fi{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f3f4f6;font-size:13px}
+.fi:last-child{border-bottom:none}
+.fdel{background:none;border:none;color:#d1d5db;font-size:26px;line-height:1;cursor:pointer;padding:2px 6px;font-family:sans-serif}
+.fdel:active{color:#ef4444}
+.ar{display:flex;gap:6px;margin-top:8px;align-items:stretch}
+.ar input{flex:2;padding:11px 12px;border:1.5px solid #e5e7eb;border-radius:10px;background:#fff;color:#1a1a1a;font-size:14px;font-family:-apple-system,sans-serif;outline:none;-webkit-appearance:none}
+.ar input.sm{flex:1}
+.ar input:focus{border-color:#1D9E75}
+.btn-g{padding:11px 16px;background:#1D9E75;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:-apple-system,sans-serif;flex-shrink:0}
+.btn-g:active{background:#0F6E56}
+.hr{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.hb{padding:7px 11px;border:1.5px solid #e5e7eb;border-radius:50px;background:#fff;font-size:12px;cursor:pointer;font-family:-apple-system,sans-serif;color:#9ca3af;-webkit-tap-highlight-color:transparent}
+.hb.on{background:#E1F5EE;border-color:#34d399;color:#064e3b;font-weight:600}
+.wt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.wc{width:36px;height:44px;border:2px solid #34d399;border-radius:6px;cursor:pointer;display:flex;align-items:flex-end;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.wf{width:100%;transition:height 0.2s}
+.wc.on{border-color:#1D9E75}
+.wc.on .wf{height:100%;background:#1D9E75}
+.wc:not(.on) .wf{height:0}
+.rr{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rr label{font-size:12px;color:#6b7280;min-width:88px;font-weight:600}
+.rr input[type=range]{flex:1;accent-color:#1D9E75;cursor:pointer;height:4px}
+.rv{font-size:17px;font-weight:700;min-width:26px;text-align:right;color:#1D9E75}
+.pls{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pl{padding:8px 14px;border:1.5px solid #e5e7eb;border-radius:50px;font-size:13px;cursor:pointer;color:#9ca3af;background:#fff;font-family:-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+.pl.on{background:#E1F5EE;border-color:#34d399;color:#064e3b;font-weight:600}
+.sl-info{font-size:13px;color:#6b7280;padding:9px 12px;background:#f9fafb;border-radius:9px;margin-bottom:10px}
+.si{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f3f4f6;font-size:13px}
+.si:last-child{border-bottom:none}
+.fh{background:#1D9E75;border-radius:16px;padding:22px 18px;text-align:center;margin-bottom:12px}
+.fq{font-size:15px;color:#E1F5EE;line-height:1.65;margin-bottom:10px;font-style:italic}
+.fm{font-size:12.5px;color:#9FE1CB;line-height:1.6;margin-bottom:14px}
+.fs{border-top:1px solid rgba(255,255,255,0.25);padding-top:10px}
+.fs-n{font-size:15px;color:#fff;font-weight:700}
+.fs-r{font-size:11px;color:#9FE1CB;margin-top:2px}
+.ig2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.ii{border-radius:12px;padding:12px}
+.ii strong{font-size:12px;font-weight:700;display:block;margin-bottom:4px}
+.ii p{font-size:11.5px;line-height:1.4}
+.sc{background:#fff;border-radius:14px;padding:16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,0.06)}
+.sc h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.sc p{font-size:13px;color:#6b7280;margin-bottom:12px;line-height:1.5}
+.sb{display:flex;flex-direction:column;gap:8px}
+.sbe,.sbc{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:10px;font-size:15px;font-family:-apple-system,sans-serif;cursor:pointer;border:none;font-weight:700;width:100%}
+.sbe{background:#1D9E75;color:#fff}
+.sbe:active{background:#0F6E56}
+.sbc{background:#f3f4f6;color:#1a1a1a;border:1.5px solid #e5e7eb}
+.sbc:active{background:#e5e7eb}
+.cp{background:#E1F5EE;color:#064e3b;padding:11px;border-radius:10px;font-size:13px;text-align:center;margin-top:8px;font-weight:600}
+.fin{text-align:center;padding:16px 0;border-top:1px solid #f3f4f6;margin-top:4px}
+.fin-n{font-size:18px;color:#1D9E75;font-weight:700}
+.fin-r{font-size:11px;color:#aaa;margin-top:2px}
+.pnote{background:#fef3c7;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#92400e;line-height:1.5;margin-bottom:10px}
+.saved-bar{background:#E1F5EE;color:#064e3b;padding:8px 12px;border-radius:8px;font-size:12px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-row">
+    <div>
+      <div class="hi" id="greet">Привіт!</div>
+      <div class="hi-s">Починай день з наміру 💚</div>
+    </div>
+    <div>
+      <div class="coach-n">Ruslana Gutak</div>
+      <div class="coach-r">Health Coach</div>
+    </div>
+  </div>
+  <div class="date-box">
+    <button class="darr" id="dprev">&#8249;</button>
+    <div class="dc">
+      <div class="dc-d" id="dtxt">8 Червня 2026</div>
+      <div class="dc-w" id="dwd">Понеділок</div>
+    </div>
+    <button class="darr" id="dnext">&#8250;</button>
+  </div>
+  <div class="sls">
+    <div class="sg"><span class="sg-lbl">День</span><div class="sg-v" id="vd">8</div><input type="range" id="sd" min="1" max="31" value="8"></div>
+    <div class="sg"><span class="sg-lbl">Місяць</span><div class="sg-v" id="vm">Черв</div><input type="range" id="sm" min="1" max="12" value="6"></div>
+    <div class="sg"><span class="sg-lbl">Рік</span><div class="sg-v" id="vy">2026</div><input type="range" id="sy" min="2024" max="2030" value="2026"></div>
+  </div>
+  <div class="qt" id="qt">"Кожен прийом їжі — шанс зробити щось хороше для себе."</div>
+</div>
+
+<div class="nav">
+  <button id="nb0" class="on" onclick="show(0)">👤 Профіль</button>
+  <button id="nb1" onclick="show(1)">❤️ Здоров'я</button>
+  <button id="nb2" onclick="show(2)">🎯 Цілі</button>
+  <button id="nb3" onclick="show(3)">🍽 Харчування</button>
+  <button id="nb4" onclick="show(4)">🏃 Активність</button>
+  <button id="nb5" onclick="show(5)">🌙 Сон</button>
+  <button id="nb6" onclick="show(6)">✨ Підсумок</button>
+</div>
+
+<div id="pg0" class="pg on">
+  <div class="bn bg"><strong id="wtxt">Привіт!</strong> Ти вже відкрив щоденник — це вже перший крок 💚</div>
+  <div class="saved-bar">💾 Дані зберігаються автоматично на цьому пристрої</div>
+  <div class="card">
+    <div class="ch"><div class="ico ig">👤</div><span class="ct">Особисті дані</span></div>
+    <div class="r2">
+      <div class="fg"><label>Ім'я</label><input type="text" id="pn" placeholder="Ваше ім'я" oninput="upW();upD();save()"></div>
+      <div class="fg"><label>Вік</label><input type="number" id="pa" placeholder="30" inputmode="numeric" oninput="save()"></div>
+    </div>
+    <div class="r2">
+      <div class="fg"><label>Стать</label>
+        <select id="ps" onchange="upW();upD();save()">
+          <option value="">—</option>
+          <option value="f">Жіноча</option>
+          <option value="m">Чоловіча</option>
+        </select>
+      </div>
+      <div class="fg"><label>Вага, кг</label><input type="number" id="pw" placeholder="70" step="0.1" inputmode="decimal" oninput="save()"></div>
+    </div>
+    <div class="r2">
+      <div class="fg"><label>Зріст, см</label><input type="number" id="ph" placeholder="170" inputmode="numeric" oninput="save()"></div>
+      <div class="fg"><label>Активність</label>
+        <select id="pact" onchange="save()">
+          <option value="">—</option>
+          <option>Мінімальна</option>
+          <option>Низька</option>
+          <option>Середня</option>
+          <option>Висока</option>
+          <option>Дуже висока</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg"><label>Ліки (назва, доза)</label><textarea id="pmeds" placeholder="напр. Метформін 500мг 2р/день..." oninput="save()"></textarea></div>
+    <div class="fg"><label>Симптоми, що впливають на харчування</label><textarea id="psym" placeholder="напр. здуття після молока..." oninput="save()"></textarea></div>
+  </div>
+  <div class="pnote">📷 Для фото: зробіть знімок у Камері і надішліть разом зі звітом коучу в Telegram.</div>
+</div>
+
+<div id="pg1" class="pg">
+  <div class="bn bb">🛡 <strong>Знання — це сила.</strong> Відмічай те, що є — чесність із собою вже половина лікування.</div>
+  <div class="card">
+    <div class="ch"><div class="ico ib">🩺</div><span class="ct">Хронічні хвороби</span></div>
+    <div class="cg" id="chlist"></div>
+    <div class="sep"></div>
+    <div class="fg"><label>Інші (запишіть)</label><input type="text" id="choth" placeholder="..." oninput="save()"></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ico ip">⚠️</div><span class="ct">Алергії</span></div>
+    <div class="cg" id="allist"></div>
+    <div class="sep"></div>
+    <div class="fg"><label>Інші (запишіть)</label><input type="text" id="aloth" placeholder="..." oninput="save()"></div>
+  </div>
+</div>
+
+<div id="pg2" class="pg">
+  <div class="bn ba">🚀 <strong>Мрія без дедлайну — просто мрія.</strong> Запиши — і вона перестає бути страшною.</div>
+  <div class="card">
+    <div class="ch"><div class="ico ia">🎯</div><span class="ct">Бажані результати</span></div>
+    <div class="fg"><label>Конкретна мета</label><textarea id="gg" placeholder="напр. схуднути на 8 кг..." oninput="save()"></textarea></div>
+    <div class="r2">
+      <div class="fg"><label>Термін</label><input type="date" id="gdd" oninput="save()"></div>
+      <div class="fg"><label>Проміжна ціль</label><input type="text" id="gi" placeholder="мінус 2 кг/міс" oninput="save()"></div>
+    </div>
+    <div class="fg"><label>Очікуване самопочуття</label><textarea id="gf" placeholder="прокидатись без втоми..." oninput="save()"></textarea></div>
+  </div>
+</div>
+
+<div id="pg3" class="pg">
+  <div class="bn bg">🍲 <strong>Їжа — це не ворог.</strong> Це паливо. Заправ себе якісно!</div>
+  <div class="card">
+    <div class="ch"><div class="ico ib">💧</div><span class="ct">Вода за день</span><span class="ht" id="wlbl">0 / 8 склянок</span></div>
+    <div class="wt" id="wcups"></div>
+    <div class="fg" style="margin-top:10px"><label>Або мл вручну</label><input type="number" id="aw" placeholder="2000" inputmode="numeric" oninput="syncW()"></div>
+  </div>
+  <div class="mtabs" id="mtabs"></div>
+  <div id="mcont"></div>
+</div>
+
+<div id="pg4" class="pg">
+  <div class="bn bp">🏃 <strong>Рух — це свято тіла,</strong> а не покарання за їжу!</div>
+  <div class="card">
+    <div class="ch"><div class="ico ip">🏋️</div><span class="ct">Тренування</span></div>
+    <div class="fg"><label>Тип тренування</label><div class="pls" id="tpills"></div></div>
+    <div class="r2" style="margin-top:10px">
+      <div class="fg"><label>Тривалість, хв</label><input type="number" id="adur" placeholder="45" inputmode="numeric" oninput="saveDay()"></div>
+      <div class="fg"><label>Кроків за день</label><input type="number" id="astep" placeholder="8000" inputmode="numeric" oninput="saveDay()"></div>
+    </div>
+    <div class="fg"><label>Відчуття після</label><textarea id="amood" placeholder="бадьорість, втома..." oninput="saveDay()"></textarea></div>
+  </div>
+</div>
+
+<div id="pg5" class="pg">
+  <div class="bn bv">🌙 <strong>Сон — не лінь.</strong> Це коли організм виставляє рахунок. Сплатіть вчасно!</div>
+  <div class="card">
+    <div class="ch"><div class="ico iv">🌙</div><span class="ct">Відстеження сну</span></div>
+    <div class="r2">
+      <div class="fg"><label>Ліг спати</label><input type="time" id="wss" oninput="calcSleep();saveDay()"></div>
+      <div class="fg"><label>Прокинувся</label><input type="time" id="wse" oninput="calcSleep();saveDay()"></div>
+    </div>
+    <div id="slinfo" class="sl-info" style="display:none"></div>
+    <div class="rr"><label>Якість сну</label><input type="range" min="1" max="10" value="7" id="wsq" oninput="document.getElementById('rvsq').textContent=this.value;saveDay()"><span class="rv" id="rvsq">7</span></div>
+    <div class="fg"><label>Нотатки про сон</label><input type="text" id="wsn" placeholder="прокидався двічі..." oninput="saveDay()"></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ico ia">🧠</div><span class="ct">Оцінка стресу</span></div>
+    <div class="rr"><label>Рівень стресу</label><input type="range" min="1" max="10" value="4" id="wstr" oninput="document.getElementById('rvstr').textContent=this.value;saveDay()"><span class="rv" id="rvstr">4</span></div>
+    <div class="fg"><label>Можливі причини</label><textarea id="wstrn" placeholder="дедлайн, сімейні питання..." oninput="saveDay()"></textarea></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ico ig">💊</div><span class="ct">Вітаміни та добавки</span></div>
+    <div id="slist"></div>
+    <div class="ar">
+      <input type="text" id="sname" placeholder="Назва добавки">
+      <input type="text" class="sm" id="sdose" placeholder="Доза/час">
+      <button class="btn-g" onclick="addS()">+</button>
+    </div>
+    <div class="fg" style="margin-top:8px"><label>Ефект після прийому</label><input type="text" id="seff" placeholder="більше енергії..." oninput="saveDay()"></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ico ib">📝</div><span class="ct">Самопочуття сьогодні</span></div>
+    <div class="fg"><textarea id="whn" placeholder="Що помітили під час чи після їжі?" oninput="saveDay()"></textarea></div>
+  </div>
+</div>
+
+<div id="pg6" class="pg">
+  <div class="fh">
+    <div class="fq">"Твоє тіло — найдовший проєкт, над яким ти будеш працювати. Роби це з любов'ю."</div>
+    <div class="fm">Кожен день, коли ти свідомо харчуєшся — це крок до тієї версії себе, яку ти уявляєш у мріях. Ти будуєш нову звичку, новий спосіб любити себе.</div>
+    <div class="fs"><div class="fs-n">Ruslana Gutak</div><div class="fs-r">Health Coach · @ruslana_gutak</div></div>
+  </div>
+  <div class="ig2">
+    <div class="ii bg"><strong style="color:#064e3b">🌿 Маленькі кроки</strong><p style="color:#065f46">Не треба бути ідеальним. Треба бути трохи кращим за вчора.</p></div>
+    <div class="ii ba"><strong style="color:#7c2d12">🔥 Ти сильна</strong><p style="color:#92400e">Кожне «ні» спокусі — це «так» своїй меті.</p></div>
+    <div class="ii bb"><strong style="color:#1e3a5f">💙 Люби тіло</strong><p style="color:#1d4ed8">Зміни приходять до тих, хто дбає, а не карає.</p></div>
+    <div class="ii bp"><strong style="color:#7c1439">🏆 Ти перемагаєш</strong><p style="color:#9d174d">Ведеш щоденник — це вже перемога!</p></div>
+  </div>
+  <div class="sc">
+    <h3>📤 Відправити коучу на перевірку</h3>
+    <p>Натисни кнопку — звіт сформується автоматично. Відправ email або скопіюй і вклей у Telegram / Viber.</p>
+    <div class="sb">
+      <button class="sbe" onclick="doEmail()">✉️ Відправити на email</button>
+      <button class="sbc" onclick="doCopy()">📋 Скопіювати для Telegram</button>
+    </div>
+    <div class="cp" id="cpok" style="display:none">✅ Скопійовано! Вставте в Telegram і надішліть Ruslana</div>
+  </div>
+  <div class="fin"><div class="fin-n">Ruslana Gutak</div><div class="fin-r">Health Coach · @ruslana_gutak</div></div>
+</div>
+
+<script>
+var MN=['Січ','Лют','Бер','Квіт','Трав','Черв','Лип','Серп','Вер','Жовт','Лист','Груд'];
+var MF=['Січня','Лютого','Березня','Квітня','Травня','Червня','Липня','Серпня','Вересня','Жовтня','Листопада','Грудня'];
+var WD=['Неділя','Понеділок','Вівторок','Середа','Четвер',"П'ятниця","Субота"];
+var CH=['Діабет (1 тип)','Діабет (2 тип)','Гіпертонія','Атеросклероз','Астма','Хрон. бронхіт','ХОХЛ','Щитоподібна залоза','Целіакія','Непереносимість лактози','Ревматоїдний артрит','Остеопороз','Виразкова хвороба','Захворювання печінки','Ниркова недостатність','Епілепсія','Онкологія','Метаболічний синдром','Подразн. кишківник','Депресія','Тривожні розлади'];
+var AL=['Молочні продукти','Яйця','Горіхи','Риба/морепродукти','Пшениця/глютен','Соя','Цитрусові','Мед','Пилок','Пилові кліщі'];
+var TR=['Кардіо','Силове','Йога','Плавання','Ходьба','Велосипед','Розтяжка','Інше'];
+var ML=[{id:'breakfast',l:'Сніданок'},{id:'snack1',l:'Перекус 1'},{id:'lunch',l:'Обід'},{id:'snack2',l:'Перекус 2'},{id:'dinner',l:'Вечеря'}];
+var QQ=['"Кожен прийом їжі — шанс зробити щось хороше для себе."','"Дисципліна — це любов до себе у дії."','"Маленькі кроки щодня — великий результат завтра."','"Сьогоднішній вибір — це завтрашнє самопочуття."','"Турбота про тіло — найдовші інвестиції."'];
+var CEMAIL='ruslana.gutak@gmail.com';
+
+var cD=new Date(); cD.setHours(0,0,0,0);
+var aM='breakfast';
+var days={};
+var curPg=0;
+
+// --- SHOW TAB ---
+function show(n){
+  for(var i=0;i<7;i++){
+    document.getElementById('pg'+i).style.display=(i===n)?'block':'none';
+    var nb=document.getElementById('nb'+i);
+    if(nb)nb.className=(i===n)?'on':'';
+  }
+  curPg=n;
+  window.scrollTo(0,0);
+  if(n===3){bldMTabs();renMeal();bldW();}
+  if(n===4)bldT();
+  if(n===5)renS();
+}
+window.show=show;
+
+// --- STATE ---
+function dk(){return cD.getFullYear()+'-'+(cD.getMonth()+1)+'-'+cD.getDate();}
+function gd(){var k=dk();if(!days[k])days[k]={m:{breakfast:[],snack1:[],lunch:[],snack2:[],dinner:[]},tr:[],su:[],wc:0};return days[k];}
+function ge(id){return document.getElementById(id);}
+function gv(id){var e=ge(id);return e?e.value:'';}
+function sv(id,v){var e=ge(id);if(e&&v!=null&&v!=='')e.value=v;}
+
+// --- SAVE/LOAD (localStorage) ---
+function save(){
+  try{
+    var p={n:gv('pn'),a:gv('pa'),s:gv('ps'),w:gv('pw'),h:gv('ph'),act:gv('pact'),meds:gv('pmeds'),sym:gv('psym'),gg:gv('gg'),gdd:gv('gdd'),gi:gv('gi'),gf:gv('gf'),choth:gv('choth'),aloth:gv('aloth'),ch:[],al:[]};
+    for(var i=0;i<CH.length;i++){var e=ge('ch'+i);if(e&&e.checked)p.ch.push(i);}
+    for(var i=0;i<AL.length;i++){var e=ge('al'+i);if(e&&e.checked)p.al.push(i);}
+    localStorage.setItem('hd_profile',JSON.stringify(p));
+  }catch(e){}
+  saveDay();
+}
+function saveDay(){
+  try{
+    var d=gd();
+    d.dur=gv('adur');d.step=gv('astep');d.mood=gv('amood');
+    d.ss=gv('wss');d.se=gv('wse');d.sq=gv('wsq');d.sn=gv('wsn');
+    d.str=gv('wstr');d.strn=gv('wstrn');d.seff=gv('seff');d.hn=gv('whn');
+    d.water=gv('aw');
+    localStorage.setItem('hd_'+dk(),JSON.stringify(d));
+  }catch(e){}
+}
+function loadAll(){
+  try{
+    var p=JSON.parse(localStorage.getItem('hd_profile')||'{}');
+    if(p.n)sv('pn',p.n);if(p.a)sv('pa',p.a);if(p.s)sv('ps',p.s);
+    if(p.w)sv('pw',p.w);if(p.h)sv('ph',p.h);if(p.act)sv('pact',p.act);
+    if(p.meds)sv('pmeds',p.meds);if(p.sym)sv('psym',p.sym);
+    if(p.gg)sv('gg',p.gg);if(p.gdd)sv('gdd',p.gdd);if(p.gi)sv('gi',p.gi);if(p.gf)sv('gf',p.gf);
+    if(p.choth)sv('choth',p.choth);if(p.aloth)sv('aloth',p.aloth);
+    if(p.ch)for(var i=0;i<p.ch.length;i++){var e=ge('ch'+p.ch[i]);if(e)e.checked=true;}
+    if(p.al)for(var i=0;i<p.al.length;i++){var e=ge('al'+p.al[i]);if(e)e.checked=true;}
+    upW();upD();
+  }catch(e){}
+  loadDay();
+}
+function loadDay(){
+  try{
+    var raw=localStorage.getItem('hd_'+dk());
+    if(raw){var k=dk();days[k]=JSON.parse(raw);}
+    var d=gd();
+    sv('aw',d.water);sv('adur',d.dur);sv('astep',d.step);sv('amood',d.mood);
+    sv('wss',d.ss);sv('wse',d.se);
+    if(d.sq){sv('wsq',d.sq);ge('rvsq').textContent=d.sq;}
+    sv('wsn',d.sn);
+    if(d.str){sv('wstr',d.str);ge('rvstr').textContent=d.str;}
+    sv('wstrn',d.strn);sv('seff',d.seff);sv('whn',d.hn);
+    bldW();bldMTabs();renMeal();bldT();renS();calcSleep();
+  }catch(e){}
+}
+
+// --- DATE ---
+function fmtD(){return cD.getDate()+' '+MF[cD.getMonth()]+' '+cD.getFullYear();}
+function upD(){
+  ge('dtxt').textContent=fmtD();
+  ge('dwd').textContent=WD[cD.getDay()];
+  ge('qt').textContent=QQ[cD.getDate()%QQ.length];
+  var h=new Date().getHours();
+  var t=h<12?'Доброго ранку':h<17?'Доброго дня':'Доброго вечора';
+  var nm=(gv('pn')||'').trim();
+  var sx=gv('ps');
+  var who=nm?nm+'!':sx==='f'?'красунечко!':sx==='m'?'красунчику!':'!';
+  ge('greet').textContent=t+', '+who;
+}
+function syncSl(){
+  var mx=new Date(cD.getFullYear(),cD.getMonth()+1,0).getDate();
+  ge('sd').max=mx;ge('sd').value=cD.getDate();ge('vd').textContent=cD.getDate();
+  ge('sm').value=cD.getMonth()+1;ge('vm').textContent=MN[cD.getMonth()];
+  ge('sy').value=cD.getFullYear();ge('vy').textContent=cD.getFullYear();
+}
+function applySl(){
+  var d=parseInt(gv('sd')),m=parseInt(gv('sm'))-1,y=parseInt(gv('sy'));
+  var mx=new Date(y,m+1,0).getDate();
+  cD=new Date(y,m,Math.min(d,mx));
+  ge('vd').textContent=cD.getDate();ge('vm').textContent=MN[m];ge('vy').textContent=y;
+  upD();loadDay();
+}
+ge('sd').oninput=applySl;ge('sm').oninput=applySl;ge('sy').oninput=applySl;
+ge('dprev').onclick=function(){cD.setDate(cD.getDate()-1);syncSl();upD();loadDay();};
+ge('dnext').onclick=function(){cD.setDate(cD.getDate()+1);syncSl();upD();loadDay();};
+
+// --- WELCOME ---
+function upW(){
+  var nm=(gv('pn')||'').trim(),sx=gv('ps');
+  var w=nm?'Привіт, '+nm+'!':sx==='f'?'Привіт, красунечко!':sx==='m'?'Привіт, красунчику!':'Привіт!';
+  ge('wtxt').textContent=w;
+}
+window.upW=upW;
+
+// --- CHECKS ---
+function bldChecks(list,cid,prefix){
+  var c=ge(cid);if(!c)return;c.innerHTML='';
+  for(var i=0;i<list.length;i++){
+    var d=document.createElement('div');d.className='ck';
+    var el=document.createElement('input');el.type='checkbox';el.id=prefix+i;el.onchange=save;
+    var lb=document.createElement('label');lb.htmlFor=prefix+i;lb.textContent=list[i];
+    d.appendChild(el);d.appendChild(lb);c.appendChild(d);
+  }
+}
+
+// --- WATER ---
+function bldW(){
+  var c=ge('wcups');if(!c)return;
+  var wc=gd().wc||0;c.innerHTML='';
+  for(var i=0;i<8;i++){
+    var cup=document.createElement('div');
+    cup.className='wc'+(i<wc?' on':'');
+    cup.innerHTML='<div class="wf"></div>';
+    (function(idx){cup.onclick=function(){
+      var cur=gd().wc||0;gd().wc=idx<cur?idx:idx+1;
+      sv('aw',gd().wc*250);ge('wlbl').textContent=gd().wc+' / 8 склянок';
+      bldW();saveDay();
+    };})(i);
+    c.appendChild(cup);
+  }
+  ge('wlbl').textContent=wc+' / 8 склянок';
+}
+function syncW(){gd().wc=Math.min(8,Math.round((parseInt(gv('aw'))||0)/250));bldW();saveDay();}
+window.syncW=syncW;
+
+// --- MEAL TABS ---
+function bldMTabs(){
+  var t=ge('mtabs');if(!t)return;t.innerHTML='';
+  for(var i=0;i<ML.length;i++){
+    var b=document.createElement('button');
+    b.className='mt'+(ML[i].id===aM?' on':'');
+    b.textContent=ML[i].l;
+    (function(mid){b.onclick=function(){aM=mid;bldMTabs();renMeal();};})(ML[i].id);
+    t.appendChild(b);
+  }
+}
+
+// --- MEAL CONTENT ---
+function renMeal(){
+  var d=gd();var items=d.m[aM]||[];
+  var ml=null;for(var i=0;i<ML.length;i++)if(ML[i].id===aM)ml=ML[i];
+  var c=ge('mcont');if(!c)return;
+  var h='<div class="card">';
+  h+='<div class="ch"><div class="ico ig">🍽</div><span class="ct">'+ml.l+'</span></div>';
+  h+='<div class="fg"><label>Час прийому</label><input type="time" id="mtime" value="'+(d['t'+aM]||'')+'" oninput="gd()[\'t\'+aM]=this.value;saveDay()"></div>';
+  h+='<div id="flist">';
+  if(!items.length)h+='<div style="font-size:13px;color:#aaa;padding:6px 0;font-style:italic">Ще нічого — час смакувати 😋</div>';
+  else for(var i=0;i<items.length;i++)h+='<div class="fi"><span>'+items[i].n+'<span style="color:#aaa;font-size:12px;margin-left:5px">'+items[i].a+'г</span></span><button class="fdel" onclick="delF('+i+')">×</button></div>';
+  h+='</div>';
+  h+='<div class="ar"><input type="text" id="fn" placeholder="Назва продукту"><input type="number" class="sm" id="fa" placeholder="г/мл" inputmode="numeric"><button class="btn-g" onclick="addF()">+</button></div>';
+  h+='<div class="sep"></div>';
+  h+='<div class="fg"><label>Голод перед</label><div class="hr" id="hbr"></div></div>';
+  h+='<div class="fg" style="margin-top:6px"><label>Насиченість після</label><div class="hr" id="har"></div></div>';
+  h+='<div class="fg" style="margin-top:6px"><label>Нотатки стану</label><textarea id="mnote" placeholder="самопочуття, настрій..." oninput="gd()[\'no\'+aM]=this.value;saveDay()">'+(d['no'+aM]||'')+'</textarea></div>';
+  h+='</div>';
+  c.innerHTML=h;
+  bldH('hbr',['Не голодний','Трохи','Помірно','Дуже'],'hb');
+  bldH('har',['Не наївся','Трохи','Ситий','Переїв'],'ha');
+}
+function bldH(cid,lv,key){
+  var c=ge(cid);if(!c)return;var d=gd();c.innerHTML='';
+  for(var i=0;i<lv.length;i++){
+    var b=document.createElement('button');
+    b.className='hb'+(d[key]===i?' on':'');
+    b.textContent=lv[i];
+    (function(idx,k){b.onclick=function(){gd()[k]=idx;renMeal();saveDay();};})(i,key);
+    c.appendChild(b);
+  }
+}
+function addF(){var n=(gv('fn')||'').trim();if(!n)return;gd().m[aM].push({n:n,a:parseFloat(gv('fa'))||100});renMeal();saveDay();}
+function delF(i){gd().m[aM].splice(i,1);renMeal();saveDay();}
+window.addF=addF;window.delF=delF;
+
+// --- TRAINS ---
+function bldT(){
+  var c=ge('tpills');if(!c)return;var d=gd();c.innerHTML='';
+  for(var i=0;i<TR.length;i++){
+    var b=document.createElement('button');
+    b.className='pl'+(d.tr.indexOf(TR[i])>=0?' on':'');
+    b.textContent=TR[i];
+    (function(tr){b.onclick=function(){var d=gd();var ix=d.tr.indexOf(tr);if(ix>=0)d.tr.splice(ix,1);else d.tr.push(tr);bldT();saveDay();};})(TR[i]);
+    c.appendChild(b);
+  }
+}
+
+// --- SUPPS ---
+function addS(){
+  var n=(gv('sname')||'').trim();if(!n)return;
+  gd().su.push({n:n,d:gv('sdose')});
+  renS();ge('sname').value='';ge('sdose').value='';saveDay();
+}
+function renS(){
+  var c=ge('slist');if(!c)return;var s=gd().su;c.innerHTML='';
+  for(var i=0;i<s.length;i++){
+    var d=document.createElement('div');d.className='si';
+    d.innerHTML='<span>'+s[i].n+'<span style="color:#aaa;font-size:12px;margin-left:5px">'+s[i].d+'</span></span><button class="fdel" onclick="delS('+i+')">×</button>';
+    c.appendChild(d);
+  }
+}
+function delS(i){gd().su.splice(i,1);renS();saveDay();}
+window.addS=addS;window.delS=delS;
+
+// --- SLEEP ---
+function calcSleep(){
+  var s=gv('wss'),e=gv('wse'),el=ge('slinfo');if(!el)return;
+  if(s&&e){
+    var sp=s.split(':'),ep=e.split(':');
+    var mn=(+ep[0]*60+ +ep[1])-(+sp[0]*60+ +sp[1]);
+    if(mn<0)mn+=1440;
+    var h=Math.floor(mn/60),m=mn%60;
+    el.style.display='block';
+    el.innerHTML=(h>=7?'😊 ':'😴 ')+'<strong>'+h+' год '+m+' хв</strong>'+(h>=7?' — чудово!':" — потрібно більше");
+  }else{el.style.display='none';}
+}
+window.calcSleep=calcSleep;
+
+// --- REPORT ---
+function mkReport(){
+  var d=gd();
+  var r='📋 ЩОДЕННИК ХАРЧУВАННЯ\n📅 '+fmtD()+'\n👩‍💼 Ruslana Gutak · Health Coach\n─────────────────────────\n\n';
+  var nm=gv('pn'),wt=gv('pw');
+  if(nm||wt){
+    r+='👤 ПРОФІЛЬ\n';
+    if(nm)r+='Ім\'я: '+nm+'\n';
+    if(gv('pa'))r+='Вік: '+gv('pa')+'\n';
+    var sx=gv('ps');if(sx)r+='Стать: '+(sx==='f'?'Жіноча':'Чоловіча')+'\n';
+    if(wt)r+='Вага: '+wt+' кг\n';
+    if(gv('ph'))r+='Зріст: '+gv('ph')+' см\n';
+    r+='\n';
+  }
+  var ch=[],al=[];
+  for(var i=0;i<CH.length;i++){var e=ge('ch'+i);if(e&&e.checked)ch.push(CH[i]);}
+  for(var i=0;i<AL.length;i++){var e=ge('al'+i);if(e&&e.checked)al.push(AL[i]);}
+  if(ch.length||al.length){
+    r+='🏥 ЗДОРОВ\'Я\n';
+    if(ch.length)r+='Хронічні: '+ch.join(', ')+'\n';
+    if(gv('choth'))r+='Інші: '+gv('choth')+'\n';
+    if(al.length)r+='Алергії: '+al.join(', ')+'\n';
+    r+='\n';
+  }
+  if(gv('gg')){r+='🎯 МЕТА\n'+gv('gg')+'\n';if(gv('gi'))r+='Проміжна: '+gv('gi')+'\n';if(gv('gdd'))r+='Термін: '+gv('gdd')+'\n';r+='\n';}
+  r+='🍽 ХАРЧУВАННЯ\n';
+  if(d.wc)r+='💧 Вода: '+d.wc*250+' мл ('+d.wc+'/8)\n';
+  var hf=false;
+  for(var i=0;i<ML.length;i++){
+    var m=ML[i],it=d.m[m.id]||[];
+    if(it.length){hf=true;r+='\n'+m.l+(d['t'+m.id]?' ('+d['t'+m.id]+')':'')+'\n';for(var j=0;j<it.length;j++)r+='  • '+it[j].n+' '+it[j].a+'г\n';if(d['no'+m.id])r+='  💬 '+d['no'+m.id]+'\n';}
+  }
+  if(!hf)r+='\n(не заповнено)\n';r+='\n';
+  if(d.tr&&d.tr.length||d.step||d.dur){
+    r+='🏃 АКТИВНІСТЬ\n';
+    if(d.tr&&d.tr.length)r+='Тип: '+d.tr.join(', ')+'\n';
+    if(d.dur)r+='Тривалість: '+d.dur+' хв\n';
+    if(d.step)r+='Кроки: '+d.step+'\n';
+    if(d.mood)r+='Відчуття: '+d.mood+'\n';
+    r+='\n';
+  }
+  if(d.ss||d.str){
+    r+='🌙 СОН ТА СТРЕС\n';
+    if(d.ss&&d.se)r+='Сон: '+d.ss+' – '+d.se+' | якість: '+(d.sq||7)+'/10\n';
+    if(d.sn)r+='Нотатки: '+d.sn+'\n';
+    if(d.str)r+='Стрес: '+d.str+'/10\n';
+    if(d.strn)r+='Причини: '+d.strn+'\n';
+    r+='\n';
+  }
+  if(d.su&&d.su.length){r+='💊 ДОБАВКИ\n';for(var i=0;i<d.su.length;i++)r+='• '+d.su[i].n+(d.su[i].d?' — '+d.su[i].d:'')+'\n';if(d.seff)r+='Ефект: '+d.seff+'\n';r+='\n';}
+  if(d.hn)r+='📝 САМОПОЧУТТЯ\n'+d.hn+'\n\n';
+  r+='─────────────────────────\nRuslana Gutak · Health Coach · @ruslana_gutak';
+  return r;
+}
+function doEmail(){
+  var s=encodeURIComponent('Щоденник — '+(gv('pn')||'Клієнт')+' — '+fmtD());
+  var b=encodeURIComponent(mkReport());
+  window.location.href='mailto:'+CEMAIL+'?subject='+s+'&body='+b;
+}
+function doCopy(){
+  var txt=mkReport();
+  function ok(){var e=ge('cpok');e.style.display='block';setTimeout(function(){e.style.display='none';},3500);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok).catch(function(){fb(txt,ok);});}
+  else fb(txt,ok);
+}
+function fb(txt,cb){
+  var ta=document.createElement('textarea');ta.value=txt;
+  ta.style.cssText='position:fixed;left:-9999px;top:0;opacity:0;font-size:16px';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');if(cb)cb();}catch(ex){}
+  document.body.removeChild(ta);
+}
+window.doEmail=doEmail;window.doCopy=doCopy;
+
+// --- INIT ---
+bldChecks(CH,'chlist','ch');
+bldChecks(AL,'allist','al');
+upD();syncSl();
+loadAll();
+show(0);
+</script>
+</body>
+</html>
